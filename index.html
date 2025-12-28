@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تراثنا - منصة التسويق الثقافي</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" href="./assets/benhunter-anon-egyptian-predynastic-pottery-jar-naqada-ii-period-c.-3600-3200-bc-removebg-preview.png" type="image/png">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🏺 تراثنا</div>
+            <nav class="nav-links">
+                <a href="#" onclick="showPage('home')">الرئيسية</a>
+                <a href="#" onclick="showPage('products')">المنتجات</a>
+                <a href="#" onclick="showPage('cart')">
+                    <span class="cart-badge" id="cartBadge">0</span>
+                    السلة
+                </a>
+                <button id="authBtn" onclick="handleAuth()">تسجيل الدخول</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="loginPage" class="page active">
+            <div class="auth-container">
+                <h2>تسجيل الدخول</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn">تسجيل الدخول</button>
+                    <div id="loginMessage" class="message"></div>
+                </form>
+                <div class="auth-switch">
+                    ليس لديك حساب؟ <a onclick="showPage('register')">إنشاء حساب جديد</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="registerPage" class="page">
+            <div class="auth-container">
+                <h2>إنشاء حساب جديد</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الحساب</label>
+                        <select id="registerType" required>
+                            <option value="buyer">مشتري</option>
+                            <option value="seller">بائع</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">إنشاء الحساب</button>
+                    <div id="registerMessage" class="message"></div>
+                </form>
+                <div class="auth-switch">
+                    لديك حساب بالفعل؟ <a onclick="showPage('login')">تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="homePage" class="page">
+            <div class="hero">
+                <h1>🏺 تراثنا - منصة التسويق الثقافي</h1>
+                <p>اكتشف روعة التراث المصري الأصيل</p>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="ابحث عن المنتجات التراثية...">
+                    <button class="search-btn" onclick="searchProducts()">بحث</button>
+                </div>
+            </div>
+
+            <div class="categories">
+                <h2>التصنيفات</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="filterByCategory('فخار')">
+                        <div class="category-icon">🏺</div>
+                        <h3>فخار</h3>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('نحاسيات')">
+                        <div class="category-icon">⚱️</div>
+                        <h3>نحاسيات</h3>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('منسوجات')">
+                        <div class="category-icon">🧵</div>
+                        <h3>منسوجات</h3>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('فنون شعبية')">
+                        <div class="category-icon">🎨</div>
+                        <h3>فنون شعبية</h3>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('كتب ثقافية')">
+                        <div class="category-icon">📚</div>
+                        <h3>كتب ثقافية</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-section">
+                <h2>المنتجات المميزة</h2>
+                <div id="featuredProducts" class="products-grid"></div>
+            </div>
+        </div>
+
+        <div id="productsPage" class="page">
+            <h2 style="color: #8b6914; text-align: center; margin-bottom: 2rem;">جميع المنتجات</h2>
+            <div id="allProducts" class="products-grid"></div>
+        </div>
+
+        <div id="productDetailsPage" class="page">
+            <button class="back-btn" onclick="showPage('products')">← العودة</button>
+            <div id="productDetailsContent"></div>
+        </div>
+
+        <div id="cartPage" class="page">
+            <div class="cart-container">
+                <h2 style="color: #8b6914; margin-bottom: 2rem;">سلة المشتريات</h2>
+                <div id="cartItems"></div>
+                <div class="cart-total" id="cartTotal"></div>
+                <button class="btn" onclick="checkout()" style="margin-top: 1rem;">إتمام الشراء</button>
+            </div>
+        </div>
+
+        <div id="addProductPage" class="page">
+            <div class="add-product-form">
+                <h2 style="color: #8b6914; margin-bottom: 2rem;">إضافة منتج جديد</h2>
+                <form onsubmit="handleAddProduct(event)">
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>التصنيف</label>
+                        <select id="productCategory" required>
+                            <option value="فخار">فخار</option>
+                            <option value="نحاسيات">نحاسيات</option>
+                            <option value="منسوجات">منسوجات</option>
+                            <option value="فنون شعبية">فنون شعبية</option>
+                            <option value="كتب ثقافية">كتب ثقافية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (جنيه)</label>
+                        <input type="number" id="productPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="productDescription" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>صورة المنتج (اختياري)</label>
+                        <input type="file" id="productImage" accept="image/*">
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                    <button type="submit" class="btn">إضافة المنتج</button>
+                    <div id="addProductMessage" class="message"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" onclick="showPage('home')">الرئيسية</a>
+                <a href="#" onclick="showPage('products')">المنتجات</a>
+                <a href="#">من نحن</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+            <p>© 2024 تراثنا - جميع الحقوق محفوظة</p>
+            <p style="color: #d4af37; margin-top: 0.5rem;">نحافظ على التراث المصري الأصيل</p>
+        </div>
+    </footer>
+
+    <script src="./js/script.js">
+        
+    </script>
+</body>
+</html>
